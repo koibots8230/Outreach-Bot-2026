@@ -17,22 +17,16 @@ import frc.robot.subsystems.*;
 public class RobotContainer {
   @NotLogged private final XboxController xboxController;
   @NotLogged private final GenericHID operator;
-  private final Swerve swerve;
   private final Spindexer spindexer;
   private final TowerIndexer towerIndexer;
-  private final Shooter shooter;
 
   public RobotContainer() {
     xboxController = new XboxController(RobotConstants.CONTROLLER_PORT);
     operator = new GenericHID(1);
     spindexer = new Spindexer();
     towerIndexer = new TowerIndexer();
-    shooter = new Shooter();
-    swerve = new Swerve();
     ;
     configureBindings();
-    setIsBlue();
-    defaultCommands();
   }
 
   private void configureBindings() {
@@ -45,20 +39,8 @@ public class RobotContainer {
     intakeReverse.onFalse(IntakeCommands.stopIntake(spindexer));
 
     Trigger shootTrigger = new Trigger(() -> operator.getRawButton(2));
-    shootTrigger.onTrue(ShootingCommands.shoot(spindexer, towerIndexer, shooter));
-    shootTrigger.onFalse(ShootingCommands.stopShoot(spindexer, towerIndexer, shooter));
-  }
-
-  private void defaultCommands() {
-    swerve.setDefaultCommand(
-        swerve.driveCommand(
-            () -> -xboxController.getLeftY(),
-            () -> -xboxController.getLeftX(),
-            () -> -xboxController.getRightX()));
-  }
-
-  public void setIsBlue() {
-    swerve.setIsBlue(DriverStation.getAlliance().map(a -> a == Alliance.Blue).orElse(false));
+    shootTrigger.onTrue(ShootingCommands.shoot(spindexer, towerIndexer));
+    shootTrigger.onFalse(ShootingCommands.stopShoot(spindexer, towerIndexer));
   }
 
   public Command getAutonomousCommand() {
