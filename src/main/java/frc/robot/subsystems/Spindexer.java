@@ -10,6 +10,8 @@ import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.epilogue.NotLogged;
 import edu.wpi.first.units.measure.AngularVelocity;
@@ -39,6 +41,7 @@ public class Spindexer extends SubsystemBase {
     motor = new SparkMax(SpindexerConstants.MOTOR_ID, MotorType.kBrushless);
 
     config = new SparkMaxConfig();
+    config.idleMode(IdleMode.kBrake);
 
     config.inverted(false);
     motorController = motor.getClosedLoopController();
