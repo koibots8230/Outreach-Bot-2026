@@ -68,8 +68,8 @@ public class Spindexer extends SubsystemBase {
   }
 
   private void setVelocity(AngularVelocity velocity) {
-    setpoint = velocity;
     motorController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    setpoint = velocity;
   }
 
   public Command setVelocityCommand(AngularVelocity velocity) {

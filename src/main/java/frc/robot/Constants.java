@@ -42,7 +42,7 @@ public final class Constants {
     public static final AngularVelocity REVERSE_VELOCITY = RPM.of(-250);
     public static final Current CURRENT_LIMIT = Amps.of(60);
 
-    public static final int TOP_MOTOR_ID = 11;
-    public static final int BOTTOM_MOTOR_ID = 12;
+    public static final int TOP_MOTOR_ID = 6;
+    public static final int BOTTOM_MOTOR_ID = 8;
   }
 }
