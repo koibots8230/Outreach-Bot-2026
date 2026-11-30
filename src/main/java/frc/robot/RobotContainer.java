@@ -17,24 +17,26 @@ public class RobotContainer {
   @NotLogged private final GenericHID operator;
   private final Spindexer spindexer;
   private final TowerIndexer towerIndexer;
+  private final Intake intake;
 
   public RobotContainer() {
     xboxController = new XboxController(RobotConstants.CONTROLLER_PORT);
     operator = new GenericHID(1);
     spindexer = new Spindexer();
     towerIndexer = new TowerIndexer();
+    intake = new Intake();
     ;
     configureBindings();
   }
 
   private void configureBindings() {
     Trigger intakeButton = new Trigger(() -> xboxController.getLeftTriggerAxis() > 0.15);
-    intakeButton.onTrue(IntakeCommands.startIntake(spindexer));
-    intakeButton.onFalse(IntakeCommands.stopIntake(spindexer));
+    intakeButton.onTrue(IntakeCommands.startIntake(spindexer, intake));
+    intakeButton.onFalse(IntakeCommands.stopIntake(spindexer, intake));
 
     Trigger intakeReverse = new Trigger(() -> xboxController.getRightTriggerAxis() > 0.15);
-    intakeReverse.onTrue(IntakeCommands.reverseIntake(spindexer));
-    intakeReverse.onFalse(IntakeCommands.stopIntake(spindexer));
+    intakeReverse.onTrue(IntakeCommands.reverseIntake(spindexer, intake));
+    intakeReverse.onFalse(IntakeCommands.stopIntake(spindexer, intake));
 
     Trigger shootTrigger = new Trigger(() -> operator.getRawButton(2));
     shootTrigger.onTrue(ShootingCommands.shoot(spindexer, towerIndexer));

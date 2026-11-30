@@ -16,6 +16,7 @@ public class ShootingCommands {
 
   public static Command stopShoot(Spindexer spindexer, TowerIndexer towerIndexer) {
     return Commands.parallel(
-        spindexer.setVelocityCommand(RPM.of(0)), towerIndexer.setVelocityCommand(RPM.of(0)));
+        spindexer.setVelocityCommand(RPM.of(0)),
+        towerIndexer.setVelocityCommand(RPM.of(0)));
   }
 }
