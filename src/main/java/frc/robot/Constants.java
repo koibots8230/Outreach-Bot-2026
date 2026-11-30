@@ -36,7 +36,7 @@ public final class Constants {
 
     public static final int MOTOR_ID = 9;
   }
-  
+
   public class IntakeConstants {
     public static final AngularVelocity INTAKE_VELOCITY = RPM.of(500);
     public static final AngularVelocity REVERSE_VELOCITY = RPM.of(-250);
