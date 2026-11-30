@@ -1,5 +1,8 @@
 package frc.robot.subsystems;
 
+import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Volts;
+
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
@@ -67,16 +70,20 @@ public class intakeSlide extends SubsystemBase {
                 intakeSlideConstants.MAX_VELOCITY, intakeSlideConstants.MAX_ACCELERATION));
   }
 
-  private void setIntakePosition(double targetPosition) {
+  @Override
+  public void periodic() {
+    current = Current.ofBaseUnits(slideMotor.getOutputCurrent(), Amps);
+    voltage = Voltage.ofBaseUnits(slideMotor.getAppliedOutput() * slideMotor.getBusVoltage(), Volts);
+  }
+
+  public void setIntakePosition(double targetPosition) {
     closedLoopController.setSetpoint(targetPosition, ControlType.kPosition);
   }
 
-  public Command extendIntake() {
-    return Commands.runOnce(() -> setIntakePosition(intakeSlideConstants.EXTENDED_POSITION), this);
-  }
-
-  public Command retractIntake() {
-    return Commands.runOnce(() -> setIntakePosition(intakeSlideConstants.RETRACTED_POSITION), this);
+  public static Command setIntakePositionCommand(double targetPosition) {
+    return Commands.runOnce(() -> 
+        setIntakePosition(targetPosition),
+        this);
   }
 
   public Command setZero() {

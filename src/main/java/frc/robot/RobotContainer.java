@@ -21,6 +21,7 @@ public class RobotContainer {
   private final Spindexer spindexer;
   private final TowerIndexer towerIndexer;
   private final Shooter shooter;
+  private final intakeSlide intakeSlide;
 
   public RobotContainer() {
     xboxController = new XboxController(RobotConstants.CONTROLLER_PORT);
@@ -29,7 +30,7 @@ public class RobotContainer {
     towerIndexer = new TowerIndexer();
     shooter = new Shooter();
     swerve = new Swerve();
-    ;
+    intakeSlide = new intakeSlide();
     configureBindings();
     setIsBlue();
     defaultCommands();
