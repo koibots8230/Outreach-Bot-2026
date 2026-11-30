@@ -13,6 +13,9 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.LimitSwitchConfig.Type;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
+
+import edu.wpi.first.epilogue.Logged;
+import edu.wpi.first.epilogue.NotLogged;
 import edu.wpi.first.math.controller.ElevatorFeedforward;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.units.measure.Angle;
@@ -23,16 +26,17 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.intakeSlideConstants;
 
+@Logged
 public class intakeSlide extends SubsystemBase {
-  private SparkMax slideMotor;
-  private SparkMaxConfig slideMotorConfig;
-  private RelativeEncoder slideEncoder;
-  private SparkClosedLoopController closedLoopController;
-  private final SparkLimitSwitch limitSwitch;
-  private final TrapezoidProfile tProfile;
-  private TrapezoidProfile.State goalState;
-  private TrapezoidProfile.State motorSetpoint;
-  private final ElevatorFeedforward feedforward;
+  @NotLogged private SparkMax slideMotor;
+  @NotLogged private SparkMaxConfig slideMotorConfig;
+  @NotLogged private RelativeEncoder slideEncoder;
+  @NotLogged private SparkClosedLoopController closedLoopController;
+  @NotLogged private final SparkLimitSwitch limitSwitch;
+  @NotLogged private final TrapezoidProfile tProfile;
+  @NotLogged private TrapezoidProfile.State goalState;
+  @NotLogged private TrapezoidProfile.State motorSetpoint;
+  @NotLogged private final ElevatorFeedforward feedforward;
 
   private Current current;
   private Voltage voltage;
