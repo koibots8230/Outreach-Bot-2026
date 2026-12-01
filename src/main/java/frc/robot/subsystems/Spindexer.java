@@ -44,7 +44,9 @@ public class Spindexer extends SubsystemBase {
     config.inverted(false);
     motorController = motor.getClosedLoopController();
     config.smartCurrentLimit((int) SpindexerConstants.CURRENT_LIMIT.in(Amps));
-
+    config.closedLoop.p(0.0007);
+    config.closedLoop.outputRange(0.0, 1.0);
+    
     motor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
     encoder = motor.getEncoder();
@@ -69,7 +71,10 @@ public class Spindexer extends SubsystemBase {
   }
 
   private void setVelocity(AngularVelocity velocity) {
-    motorController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    //motorController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    motor.set(-velocity.in(RPM));
+    System.out.println("Spindexer Voltage: " + velocity.in(RPM)*-1.0);
+
     setpoint = velocity;
   }
 

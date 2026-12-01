@@ -40,12 +40,16 @@ public class TowerIndexer extends SubsystemBase {
 
     config = new SparkMaxConfig();
     config.idleMode(IdleMode.kBrake);
+    
+    config.closedLoop.p(0.002);
+    config.closedLoop.outputRange(0.0, 1.0);
+    //config.closedLoop.feedForward.kV(0.1);
 
     config.inverted(false);
-    motorController = motor.getClosedLoopController();
     config.smartCurrentLimit((int) TowerIndexerConstants.CURRENT_LIMIT.in(Amps));
 
     motor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    motorController = motor.getClosedLoopController();
 
     encoder = motor.getEncoder();
 
@@ -69,8 +73,10 @@ public class TowerIndexer extends SubsystemBase {
   }
 
   private void setVelocity(AngularVelocity velocity) {
-    motorController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    //motorController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    motor.set(-velocity.in(RPM));
     setpoint = velocity;
+    System.out.println("TowerIndexer Voltage: " + velocity.in(RPM)*-1.0);
   }
 
   public Command setVelocityCommand(AngularVelocity velocity) {

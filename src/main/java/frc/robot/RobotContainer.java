@@ -38,7 +38,8 @@ public class RobotContainer {
     intakeReverse.onTrue(IntakeCommands.reverseIntake(spindexer, intake));
     intakeReverse.onFalse(IntakeCommands.stopIntake(spindexer, intake));
 
-    Trigger shootTrigger = new Trigger(() -> operator.getRawButton(2));
+    //Trigger shootTrigger = new Trigger(() -> operator.getRawButton(2));
+    Trigger shootTrigger = new Trigger( () -> xboxController.getBButton());
     shootTrigger.onTrue(ShootingCommands.shoot(spindexer, towerIndexer));
     shootTrigger.onFalse(ShootingCommands.stopShoot(spindexer, towerIndexer));
   }
