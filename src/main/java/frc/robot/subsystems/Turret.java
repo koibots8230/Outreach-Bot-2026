@@ -184,4 +184,8 @@ public class Turret extends SubsystemBase {
             this),
         Commands.runOnce(() -> motor.setVoltage(0), this));
   }
+
+  public void resetZeroed() {
+    isZeroed = false;
+  }
 }
