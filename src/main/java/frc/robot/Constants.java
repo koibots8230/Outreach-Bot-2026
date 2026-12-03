@@ -31,14 +31,14 @@ public final class Constants {
   }
 
   public static class TowerIndexerConstants {
-    public static final AngularVelocity VELOCITY = RPM.of(0.7);
+    public static final AngularVelocity VELOCITY = RPM.of(0.75);
     public static final Current CURRENT_LIMIT = Amps.of(60);
 
     public static final int MOTOR_ID = 9;
   }
 
   public class IntakeConstants {
-    public static final AngularVelocity INTAKE_VELOCITY = RPM.of(500);
+    public static final AngularVelocity INTAKE_VELOCITY = RPM.of(0.48);
     public static final AngularVelocity REVERSE_VELOCITY = RPM.of(-250);
     public static final Current CURRENT_LIMIT = Amps.of(60);
 

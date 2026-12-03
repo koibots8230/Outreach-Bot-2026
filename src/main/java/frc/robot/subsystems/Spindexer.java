@@ -5,7 +5,6 @@ import static edu.wpi.first.units.Units.*;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
-import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
@@ -46,7 +45,7 @@ public class Spindexer extends SubsystemBase {
     config.smartCurrentLimit((int) SpindexerConstants.CURRENT_LIMIT.in(Amps));
     config.closedLoop.p(0.0007);
     config.closedLoop.outputRange(0.0, 1.0);
-    
+
     motor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
     encoder = motor.getEncoder();
@@ -71,9 +70,9 @@ public class Spindexer extends SubsystemBase {
   }
 
   private void setVelocity(AngularVelocity velocity) {
-    //motorController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    // motorController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
     motor.set(-velocity.in(RPM));
-    System.out.println("Spindexer Voltage: " + velocity.in(RPM)*-1.0);
+    System.out.println("Spindexer Voltage: " + velocity.in(RPM) * -1.0);
 
     setpoint = velocity;
   }

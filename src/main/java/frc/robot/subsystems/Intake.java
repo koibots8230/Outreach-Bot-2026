@@ -1,10 +1,11 @@
 package frc.robot.subsystems;
 
-import static edu.wpi.first.units.Units.*;
+import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.RPM;
+import static edu.wpi.first.units.Units.Volts;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
-import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
@@ -42,12 +43,16 @@ public class Intake extends SubsystemBase {
     topConfig.idleMode(IdleMode.kBrake);
     topConfig.inverted(true);
     topConfig.smartCurrentLimit((int) IntakeConstants.CURRENT_LIMIT.in(Amps));
+    topConfig.closedLoop.p(0.0007);
+    topConfig.closedLoop.outputRange(0.0, 1.0);
     topController = topMotor.getClosedLoopController();
 
     bottomConfig = new SparkMaxConfig();
     bottomConfig.idleMode(IdleMode.kBrake);
     bottomConfig.inverted(false);
     bottomConfig.smartCurrentLimit((int) IntakeConstants.CURRENT_LIMIT.in(Amps));
+    bottomConfig.closedLoop.p(0.0007);
+    bottomConfig.closedLoop.outputRange(0.0, 1.0);
     bottomController = bottomMotor.getClosedLoopController();
 
     topMotor.configure(topConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
@@ -84,8 +89,10 @@ public class Intake extends SubsystemBase {
   }
 
   private void setVelocity(AngularVelocity velocity) {
-    topController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
-    bottomController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    // topController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    // bottomController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    topMotor.set(-velocity.in(RPM));
+    bottomMotor.set(-velocity.in(RPM));
     setpoint = velocity;
   }
 

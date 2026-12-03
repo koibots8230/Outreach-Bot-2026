@@ -5,7 +5,6 @@ import static edu.wpi.first.units.Units.*;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
-import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
@@ -40,10 +39,10 @@ public class TowerIndexer extends SubsystemBase {
 
     config = new SparkMaxConfig();
     config.idleMode(IdleMode.kBrake);
-    
+
     config.closedLoop.p(0.002);
     config.closedLoop.outputRange(0.0, 1.0);
-    //config.closedLoop.feedForward.kV(0.1);
+    // config.closedLoop.feedForward.kV(0.1);
 
     config.inverted(false);
     config.smartCurrentLimit((int) TowerIndexerConstants.CURRENT_LIMIT.in(Amps));
@@ -73,10 +72,10 @@ public class TowerIndexer extends SubsystemBase {
   }
 
   private void setVelocity(AngularVelocity velocity) {
-    //motorController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
+    // motorController.setSetpoint(velocity.in(RPM), ControlType.kVelocity);
     motor.set(-velocity.in(RPM));
     setpoint = velocity;
-    System.out.println("TowerIndexer Voltage: " + velocity.in(RPM)*-1.0);
+    System.out.println("TowerIndexer Voltage: " + velocity.in(RPM) * -1.0);
   }
 
   public Command setVelocityCommand(AngularVelocity velocity) {
