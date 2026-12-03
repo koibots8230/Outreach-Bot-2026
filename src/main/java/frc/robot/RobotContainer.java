@@ -62,6 +62,7 @@ public class RobotContainer {
 
     Trigger testTurret = new Trigger(() -> xboxController.getAButton());
     testTurret.onTrue(turret.setPositionCommand(Radians.of(.5)));
+
   }
 
   private void defaultCommands() {
@@ -70,6 +71,8 @@ public class RobotContainer {
             () -> -xboxController.getLeftY(),
             () -> -xboxController.getLeftX(),
             () -> -xboxController.getRightX()));
+    turret.setDefaultCommand(
+      turret.knobControlCommand(() -> operator.getRawAxis(0)));
   }
 
   public void setIsBlue() {
