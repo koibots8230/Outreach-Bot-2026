@@ -21,6 +21,7 @@ public class RobotContainer {
   private final Spindexer spindexer;
   private final TowerIndexer towerIndexer;
   private final Intake intake;
+  private final intakeSlide intakeSlide;
 
   public RobotContainer() {
     xboxController = new XboxController(RobotConstants.CONTROLLER_PORT);
@@ -29,22 +30,21 @@ public class RobotContainer {
     towerIndexer = new TowerIndexer();
     intake = new Intake();
     swerve = new Swerve();
+    intakeSlide = new intakeSlide();
 
     configureBindings();
+    setIsBlue();
+    defaultCommands();
   }
 
   private void configureBindings() {
     Trigger intakeButton = new Trigger(() -> xboxController.getLeftTriggerAxis() > 0.15);
-    intakeButton.onTrue(IntakeCommands.startIntake(spindexer, intake));
-    intakeButton.onFalse(IntakeCommands.stopIntake(spindexer, intake));
-    intakeButton.onTrue(IntakeCommands.startIntake(spindexer, intake));
-    intakeButton.onFalse(IntakeCommands.stopIntake(spindexer, intake));
+    intakeButton.onTrue(IntakeCommands.startIntake(spindexer, intake, intakeSlide));
+    intakeButton.onFalse(IntakeCommands.stopIntake(spindexer, intake, intakeSlide));
 
     Trigger intakeReverse = new Trigger(() -> xboxController.getRightTriggerAxis() > 0.15);
-    intakeReverse.onTrue(IntakeCommands.reverseIntake(spindexer, intake));
-    intakeReverse.onFalse(IntakeCommands.stopIntake(spindexer, intake));
-    intakeReverse.onTrue(IntakeCommands.reverseIntake(spindexer, intake));
-    intakeReverse.onFalse(IntakeCommands.stopIntake(spindexer, intake));
+    intakeReverse.onTrue(IntakeCommands.reverseIntake(spindexer, intake, intakeSlide));
+    intakeReverse.onFalse(IntakeCommands.stopIntake(spindexer, intake, intakeSlide));
 
     // Trigger shootTrigger = new Trigger(() -> operator.getRawButton(2));
     Trigger shootTrigger = new Trigger(() -> xboxController.getBButton());
