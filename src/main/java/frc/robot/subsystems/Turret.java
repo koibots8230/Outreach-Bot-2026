@@ -7,6 +7,8 @@ import static edu.wpi.first.units.Units.RadiansPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
+import java.util.function.DoubleSupplier;
+
 import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
@@ -187,5 +189,13 @@ public class Turret extends SubsystemBase {
 
   public void resetZeroed() {
     isZeroed = false;
+  }
+
+  public Command knobControlCommand(DoubleSupplier knobAxis) {
+    return Commands.run(() -> {
+      // map the knob (-1.0 to 1.0) to the turret's max angle
+      double targetRadians = knobAxis.getAsDouble() * TurretConstants.MAX_ANGLE.in(Radians);
+      setPosition(Radians.of(targetRadians));
+    }, this);
   }
 }
