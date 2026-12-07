@@ -112,7 +112,9 @@ public class intakeSlide extends SubsystemBase {
   }
 
   public Command setZero() {
-    return Commands.runOnce(() -> slideEncoder.setPosition(0.0), this);
+    return Commands.runOnce(() -> {slideEncoder.setPosition(0.0);
+    goalState = new TrapezoidProfile.State(0.0, 0);
+    motorSetpoint = new TrapezoidProfile.State(0.0, 0.0);}, this);
   }
 
   public Command stopSlide() {
