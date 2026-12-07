@@ -111,11 +111,11 @@ public final class Constants {
   }
 
   public class intakeSlideConstants {
-    public static final int MOTOR_ID = 7;
-
-    public static final PIDGains PID_GAINS = new PIDGains.Builder().kp(0.001).ki(0).kd(0).build();
+    public static final double CONVERSION_FACTOR = 1; //idk
+    
+    public static final PIDGains PID_GAINS = new PIDGains.Builder().kp(0.01).ki(0).kd(0).build();
     public static final FeedforwardGains FEEDFORWARD_GAINS =
-        new FeedforwardGains.Builder().ks(0).kv(0.00).build();
+        new FeedforwardGains.Builder().ks(0).kv(0.01).build();
 
     public static final double EXTENDED_POSITION = 10.0;
     public static final double RETRACTED_POSITION = 0.0;
@@ -123,5 +123,7 @@ public final class Constants {
 
     public static final double MAX_VELOCITY = 1.0;
     public static final double MAX_ACCELERATION = 1.0;
+
+    public static final int MOTOR_ID = 7;
   }
 }

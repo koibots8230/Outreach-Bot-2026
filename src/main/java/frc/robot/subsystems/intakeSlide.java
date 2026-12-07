@@ -50,6 +50,7 @@ public class intakeSlide extends SubsystemBase {
 
     slideMotorConfig = new SparkMaxConfig();
     slideMotorConfig.idleMode(IdleMode.kBrake);
+    slideMotorConfig.encoder.positionConversionFactor(intakeSlideConstants.CONVERSION_FACTOR);
 
     slideMotorConfig.limitSwitch.forwardLimitSwitchType(Type.kNormallyOpen);
 
