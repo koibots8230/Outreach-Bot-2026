@@ -120,4 +120,8 @@ public class intakeSlide extends SubsystemBase {
   public Command stopSlide() {
     return Commands.runOnce(slideMotor::stopMotor, this);
   }
+
+  public boolean atForwardLimit() {
+    return limitSwitch.isPressed();
+  }
 }
