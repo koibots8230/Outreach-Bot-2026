@@ -50,6 +50,12 @@ public class RobotContainer {
     Trigger shootTrigger = new Trigger(() -> xboxController.getBButton());
     shootTrigger.onTrue(ShootingCommands.shoot(spindexer, towerIndexer));
     shootTrigger.onFalse(ShootingCommands.stopShoot(spindexer, towerIndexer));
+
+    Trigger zeroSlide = new Trigger(() -> xboxController.getAButton());
+    zeroSlide.onTrue(intakeSlide.zeroSlideCommand());
+
+    Trigger testSlide = new Trigger(() -> xboxController.getXButton());
+    testSlide.onTrue(intakeSlide.setIntakePositionCommand(5));
   }
 
   private void defaultCommands() {
