@@ -124,4 +124,24 @@ public class intakeSlide extends SubsystemBase {
   public boolean atForwardLimit() {
     return limitSwitch.isPressed();
   }
+
+  public void zeroEncoder() {
+    slideEncoder.setPosition(0.0);
+    goalState = new TrapezoidProfile.State(0.0, 0);
+    motorSetpoint = new TrapezoidProfile.State(0.0, 0.0);
+  }
+
+  public Command zeroSlideCommand() {
+    return Commands.sequence(
+        Commands.run(() -> slideMotor.setVoltage(-1.5), this)
+              .until(this::atForwardLimit)
+              .withTimeout(3.0),
+        Commands.runOnce(() -> {
+              if (atForwardLimit()) {
+                zeroEncoder();
+              }
+            },
+            this),
+        Commands.runOnce(() -> slideMotor.setVoltage(0), this));
+    }
 }
