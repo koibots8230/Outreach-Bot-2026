@@ -52,7 +52,6 @@ public class RobotContainer {
     shootTrigger.onFalse(ShootingCommands.stopShoot(spindexer, towerIndexer));
   }
 
-
   private void defaultCommands() {
     swerve.setDefaultCommand(
         swerve.driveCommand(

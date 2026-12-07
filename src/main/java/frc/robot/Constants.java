@@ -26,7 +26,7 @@ public final class Constants {
 
     public static final Time CLOCK_SPEED = Seconds.of(0.02);
   }
-  
+
   public static class SwerveConstants {
 
     public static final LinearVelocity MAX_LINEAR_VELOCITY = MetersPerSecond.of(4);
@@ -111,8 +111,8 @@ public final class Constants {
   }
 
   public class intakeSlideConstants {
-    public static final double CONVERSION_FACTOR = 1; //idk
-    
+    public static final double CONVERSION_FACTOR = 1; // idk
+
     public static final PIDGains PID_GAINS = new PIDGains.Builder().kp(0.01).ki(0).kd(0).build();
     public static final FeedforwardGains FEEDFORWARD_GAINS =
         new FeedforwardGains.Builder().ks(0).kv(0.01).build();

@@ -2,27 +2,24 @@ package frc.robot.subsystems;
 
 import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.Meters;
-import static edu.wpi.first.units.Units.Radians;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
-import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.ClosedLoopSlot;
+import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLimitSwitch;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.LimitSwitchConfig.Type;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
-
 import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.epilogue.NotLogged;
 import edu.wpi.first.math.controller.ElevatorFeedforward;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
-import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
@@ -86,18 +83,19 @@ public class intakeSlide extends SubsystemBase {
   @Override
   public void periodic() {
     current = Current.ofBaseUnits(slideMotor.getOutputCurrent(), Amps);
-    voltage = Voltage.ofBaseUnits(slideMotor.getAppliedOutput() * slideMotor.getBusVoltage(), Volts);
-    
+    voltage =
+        Voltage.ofBaseUnits(slideMotor.getAppliedOutput() * slideMotor.getBusVoltage(), Volts);
+
     position = Meters.of(slideEncoder.getPosition());
 
     motorSetpoint =
         tProfile.calculate(RobotConstants.CLOCK_SPEED.in(Seconds), motorSetpoint, goalState);
-     
+
     closedLoopController.setSetpoint(
-      motorSetpoint.position, 
-      ControlType.kPosition, 
-      ClosedLoopSlot.kSlot0, 
-      feedforward.calculate(motorSetpoint.velocity));      
+        motorSetpoint.position,
+        ControlType.kPosition,
+        ClosedLoopSlot.kSlot0,
+        feedforward.calculate(motorSetpoint.velocity));
   }
 
   public void setIntakePosition(double targetPosition) {
@@ -106,9 +104,7 @@ public class intakeSlide extends SubsystemBase {
   }
 
   public Command setIntakePositionCommand(double targetPosition) {
-    return Commands.runOnce(() -> 
-        setIntakePosition(targetPosition),
-        this);
+    return Commands.runOnce(() -> setIntakePosition(targetPosition), this);
   }
 
   public Command stopSlide() {
@@ -128,18 +124,19 @@ public class intakeSlide extends SubsystemBase {
   public Command zeroSlideCommand() {
     return Commands.sequence(
         Commands.run(() -> slideMotor.setVoltage(-1.5), this)
-              .until(this::atForwardLimit)
-              .withTimeout(3.0),
-        Commands.runOnce(() -> {
+            .until(this::atForwardLimit)
+            .withTimeout(3.0),
+        Commands.runOnce(
+            () -> {
               if (atForwardLimit()) {
                 zeroEncoder();
               }
             },
             this),
         Commands.runOnce(() -> slideMotor.setVoltage(0), this));
-    }
+  }
 
-    public Command manualZeroCommand() {
-      return Commands.runOnce(() -> zeroEncoder(), this);
-    }
+  public Command manualZeroCommand() {
+    return Commands.runOnce(() -> zeroEncoder(), this);
+  }
 }
