@@ -1,12 +1,14 @@
 package frc.robot.subsystems;
 
 import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLimitSwitch;
 import com.revrobotics.spark.SparkMax;
@@ -24,9 +26,10 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants.RobotConstants;
 import frc.robot.Constants.intakeSlideConstants;
 
-//@Logged
+@Logged
 public class intakeSlide extends SubsystemBase {
   @NotLogged private SparkMax slideMotor;
   @NotLogged private SparkMaxConfig slideMotorConfig;
@@ -73,17 +76,30 @@ public class intakeSlide extends SubsystemBase {
         new TrapezoidProfile(
             new TrapezoidProfile.Constraints(
                 intakeSlideConstants.MAX_VELOCITY, intakeSlideConstants.MAX_ACCELERATION));
+    goalState = new TrapezoidProfile.State(0, 0);
+    motorSetpoint = new TrapezoidProfile.State(0, 0);
   }
 
   @Override
   public void periodic() {
     current = Current.ofBaseUnits(slideMotor.getOutputCurrent(), Amps);
     voltage = Voltage.ofBaseUnits(slideMotor.getAppliedOutput() * slideMotor.getBusVoltage(), Volts);
+    
+    motorSetpoint =
+        tProfile.calculate(RobotConstants.CLOCK_SPEED.in(Seconds), motorSetpoint, goalState);
+
+     closedLoopController.setSetpoint(
+        motorSetpoint.position, 
+        ControlType.kPosition, 
+        ClosedLoopSlot.kSlot0, 
+        feedforward.calculate(motorSetpoint.velocity));
+      
+      
   }
 
   public void setIntakePosition(double targetPosition) {
     System.out.println("Setting intake position: " + targetPosition);
-    closedLoopController.setSetpoint(targetPosition, ControlType.kPosition);
+    goalState = new TrapezoidProfile.State(targetPosition, 0);
   }
 
   public Command setIntakePositionCommand(double targetPosition) {
