@@ -1,6 +1,8 @@
 package frc.robot.subsystems;
 
 import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.Radians;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
@@ -22,6 +24,7 @@ import edu.wpi.first.math.controller.ElevatorFeedforward;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Current;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -43,7 +46,7 @@ public class intakeSlide extends SubsystemBase {
 
   private Current current;
   private Voltage voltage;
-  private Angle position;
+  private Distance position;
 
   public intakeSlide() {
     slideMotor = new SparkMax(intakeSlideConstants.MOTOR_ID, SparkMax.MotorType.kBrushless);
@@ -85,16 +88,16 @@ public class intakeSlide extends SubsystemBase {
     current = Current.ofBaseUnits(slideMotor.getOutputCurrent(), Amps);
     voltage = Voltage.ofBaseUnits(slideMotor.getAppliedOutput() * slideMotor.getBusVoltage(), Volts);
     
+    position = Meters.of(slideEncoder.getPosition());
+
     motorSetpoint =
         tProfile.calculate(RobotConstants.CLOCK_SPEED.in(Seconds), motorSetpoint, goalState);
-
-     closedLoopController.setSetpoint(
-        motorSetpoint.position, 
-        ControlType.kPosition, 
-        ClosedLoopSlot.kSlot0, 
-        feedforward.calculate(motorSetpoint.velocity));
-      
-      
+     
+    closedLoopController.setSetpoint(
+      motorSetpoint.position, 
+      ControlType.kPosition, 
+      ClosedLoopSlot.kSlot0, 
+      feedforward.calculate(motorSetpoint.velocity));      
   }
 
   public void setIntakePosition(double targetPosition) {
