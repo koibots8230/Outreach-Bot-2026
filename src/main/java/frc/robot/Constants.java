@@ -21,8 +21,8 @@ public final class Constants {
   public static class RobotConstants {
     public static final int CONTROLLER_PORT = 0;
 
-    public static final double DRIVETRAIN_LENGTH = Units.inchesToMeters(27);
-    public static final double DRIVETRAIN_WIDTH = Units.inchesToMeters(27);
+    public static final double DRIVETRAIN_LENGTH = Units.inchesToMeters(25);
+    public static final double DRIVETRAIN_WIDTH = Units.inchesToMeters(25);
 
     public static final Time CLOCK_SPEED = Seconds.of(0.02);
   }
@@ -46,13 +46,13 @@ public final class Constants {
     public static final double MAX_TURN_ACCELERATION = 30 * Math.PI;
     public static final double MAX_TURN_VELOCITY = 20 * Math.PI;
 
-    public static final PIDGains DRIVE_PID = new PIDGains.Builder().kp(0).ki(0).kd(0).build();
+    public static final PIDGains DRIVE_PID = new PIDGains.Builder().kp(0.225).ki(0).kd(0).build();
     public static final FeedforwardGains DRIVE_FEEDFORWARD =
-        new FeedforwardGains.Builder().ks(0).kv(0.05).build();
+        new FeedforwardGains.Builder().ks(0).kv(2.3).build();
 
-    public static final PIDGains TURN_PID = new PIDGains.Builder().kp(0).ki(0).kd(0).build();
+    public static final PIDGains TURN_PID = new PIDGains.Builder().kp(0.4).ki(0).kd(0).build();
     public static final FeedforwardGains TURN_FEEDFORWARD =
-        new FeedforwardGains.Builder().ks(0).kv(0.05).build();
+        new FeedforwardGains.Builder().ks(0).kv(0.45).build();
 
     public static final Current DRIVE_CURRENT_LIMIT = Current.ofBaseUnits(80, Amps);
     public static final Current TURN_CURRENT_LIMIT = Current.ofBaseUnits(60, Amps);
@@ -64,10 +64,10 @@ public final class Constants {
     public static final double TURN_CONVERSION_FACTOR = 2 * Math.PI;
 
     public static final Rotation2d[] OFFSETS = {
-      Rotation2d.fromRadians(0), // Front Left
+      Rotation2d.fromRadians((3 * Math.PI) / 2.0), // Front Left
       Rotation2d.fromRadians(0), // Front Right
-      Rotation2d.fromRadians(0), // Back Left
-      Rotation2d.fromRadians(0) // Back Right
+      Rotation2d.fromRadians(Math.PI), // Back Left
+      Rotation2d.fromRadians(Math.PI / 2) // Back Right
     };
 
     public static final int FRONT_LEFT_DRIVE_ID = 1;

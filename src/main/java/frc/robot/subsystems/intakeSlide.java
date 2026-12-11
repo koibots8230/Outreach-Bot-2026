@@ -84,6 +84,7 @@ public class intakeSlide extends SubsystemBase {
   public void periodic() {
     current = Current.ofBaseUnits(slideMotor.getOutputCurrent(), Amps);
     voltage =
+       
         Voltage.ofBaseUnits(slideMotor.getAppliedOutput() * slideMotor.getBusVoltage(), Volts);
 
     position = Meters.of(slideEncoder.getPosition());
